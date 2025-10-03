@@ -11,11 +11,29 @@ const express = require('express')
  */
 const router = express.Router()
 
-// Future product routes will be added here.
-// For example:
-// router.post('/', productController.createProduct);
-// router.get('/:id', productController.getProductDetails);
-// router.post('/:id/bid', productController.placeBid);
+const productController = require('../controllers/product');
+
+/**
+ * Route to create a new product.
+ * @name POST /
+ * @function
+ * @memberof module:modules/api/routes/product
+ * @inner
+ * @param {string} path - Express path
+ * @param {callback} middleware - Express middleware.
+ */
+router.post('/', productController.addProduct);
+
+/**
+ * Route to update an existing product by its ID.
+ * @name PUT /:id
+ * @function
+ * @memberof module:modules/api/routes/product
+ * @inner
+ * @param {string} path - Express path
+ * @param {callback} middleware - Express middleware.
+ */
+router.put('/:id', productController.updateProduct);
 
 /**
  * The router for the product API.

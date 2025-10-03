@@ -18,6 +18,12 @@ const PORT = process.env.PORT || 8000;
 const app = express();
 
 /**
+ * Middleware to parse incoming requests with JSON payloads.
+ * @type {express.RequestHandler}
+ */
+app.use(express.json());
+
+/**
  * Connects to the MongoDB database.
  * @param {string} MONGO_URI - The MongoDB connection string.
  */
